@@ -200,13 +200,13 @@
   if (/Android/i.test(navigator.userAgent)) {
     var save=document.getElementById("save"), vcfUrl=save.href, e=encodeURIComponent;
     save.removeAttribute("download");
-    save.href = "intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;" +
+    save.href = "intent:#Intent;action=android.intent.action.INSERT;type=" + (location.search.indexOf("t=c")>-1 ? "vnd.android.cursor.dir/contact" : "vnd.android.cursor.dir/raw_contact") + ";" +
       "S.name=" + e("בית הספר על זה") + ";" +
       "S.company=" + e("על זה - בית ספר ללמידה פרקטית") + ";" +
       "S.phone=" + e("054-731-2221") + ";S.phone_type=" + e("אריאל קרבץ") + ";" +
       "S.secondary_phone=" + e("052-878-7617") + ";S.secondary_phone_type=" + e("ענבר טל קרבץ") + ";" +
       "S.email=" + e("courses4all75@gmail.com") + ";" +
-      "S.browser_fallback_url=" + e(vcfUrl) + ";end";
+      (location.search.indexOf("nf")>-1 ? "" : "S.browser_fallback_url=" + e(vcfUrl) + ";") + "end";
   }
 })();
 </script>
