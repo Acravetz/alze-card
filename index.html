@@ -160,8 +160,8 @@
     <a class="btn" href="https://inbar-tal-digital.com/alze" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#F3D324" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>אתר</span></a>
   </nav>
 
-  <a class="save" id="save" href="alze-contacts.vcf" download="על זה - אנשי קשר.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2B28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2"/><path d="M18 14v7M14.5 17.5h7"/></svg><span>שמירת הפרטים בטלפון</span></a>
-  <p class="note">נשמרים שני אנשי קשר: אריאל קרבץ וענבר טל קרבץ.</p>
+  <a class="save" id="save" href="alze-contacts.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2B28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2"/><path d="M18 14v7M14.5 17.5h7"/></svg><span>שמירת הפרטים בטלפון</span></a>
+  <p class="note">נשמר איש קשר אחד, "בית הספר על זה", עם המספרים של אריאל וענבר.</p>
 
   <div class="foot-pad" aria-hidden="true"></div>
 </main>
@@ -196,6 +196,18 @@
   sheet.addEventListener("click", function(e){ if(e.target===sheet) close(); });
   [c1,c2].forEach(function(c){ c.addEventListener("click", function(){ setTimeout(close, 300); }); });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape" && sheet.classList.contains("open")) close(); });
+  // Android: open the phone's own "new contact" screen, pre-filled (no file download)
+  if (/Android/i.test(navigator.userAgent)) {
+    var save=document.getElementById("save"), vcfUrl=save.href, e=encodeURIComponent;
+    save.removeAttribute("download");
+    save.href = "intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;" +
+      "S.name=" + e("בית הספר על זה") + ";" +
+      "S.company=" + e("על זה - בית ספר ללמידה פרקטית") + ";" +
+      "S.phone=" + e("054-731-2221") + ";S.phone_type=" + e("אריאל קרבץ") + ";" +
+      "S.secondary_phone=" + e("052-878-7617") + ";S.secondary_phone_type=" + e("ענבר טל קרבץ") + ";" +
+      "S.email=" + e("courses4all75@gmail.com") + ";" +
+      "S.browser_fallback_url=" + e(vcfUrl) + ";end";
+  }
 })();
 </script>
 </body>
