@@ -268,16 +268,6 @@
 
   <p class="note"><span>הקובץ כולל את שני אנשי הקשר.</span><span>פתחו אותו בטלפון ואשרו שמירה.</span></p>
 
-  <section class="rows">
-    <a class="row" href="mailto:courses4all75@gmail.com" aria-label="שליחת מייל">
-      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
-      <span class="txt">courses4all75@gmail.com</span>
-    </a>
-    <a class="row" href="https://www.inbar-tal-digital.com/alze" target="_blank" rel="noopener" aria-label="כניסה לאתר בית הספר">
-      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-      <span class="txt">inbar-tal-digital.com/alze</span>
-    </a>
-  </section>
   <div class="foot-pad" aria-hidden="true"></div>
 </main>
 
@@ -326,7 +316,6 @@
   all('.note span').forEach((el,i)=>el.textContent=cardLines.note[i]);
   text('#save span',d.save);text('#sheet-sub',d.choose);text('#close',d.close);
   all('.grid .btn span').forEach((x,i)=>x.textContent=d.buttons[i]);
-  all('.rows .row').forEach((x,i)=>x.setAttribute('aria-label',[d.email,d.website][i]));
   d.names.forEach((name,i)=>{text('#name'+(i+1),name);const ph=q('#phone'+(i+1));
    ph.querySelector('.num').textContent=displayNumber(i);
    ph.setAttribute('aria-label',d.buttons[0]+' '+name+' '+displayNumber(i));const wa=q('#person-wa'+(i+1));
